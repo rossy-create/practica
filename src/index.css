@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-tech-blue: #0047FF;
+  --color-electric-blue: #00D1FF;
+  --color-neon-green: #39FF14;
+  --color-dark-bg: #0A0A0A;
+  --color-card-bg: #1A1A1A;
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-dark-bg text-white font-sans antialiased;
+  }
+}
+
+@keyframes pulse-whatsapp {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+.animate-pulse-whatsapp {
+  animation: pulse-whatsapp 2s infinite;
+}
+
+.tech-gradient {
+  background: radial-gradient(circle at 50% 50%, rgba(0, 71, 255, 0.15) 0%, transparent 70%);
+}
+
+.glass-card {
+  @apply bg-card-bg/80 backdrop-blur-md border border-white/10;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-dark-bg;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-tech-blue/50 rounded-full hover:bg-tech-blue;
+}
